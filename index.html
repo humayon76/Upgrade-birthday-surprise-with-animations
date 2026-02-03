@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+.box{
+  display:none;
+  animation: fade 1s ease;
+}
+input,button{
+  padding:12px;
+  font-size:16px;
+  border:none;
+  border-radius:6px;
+  margin:8px;
+}
+button{
+  background:#ffdd57;
+  cursor:pointer;
+}
+button:hover{transform:scale(1.05);}
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  background:red;
+  top:-10px;
+  animation: fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="title">🎁 A Small Surprise 🎁</h1>
+
+<div id="step1">
+  <p>Enter your name</p>
+  <input id="nameInput" placeholder="Your name">
+  <br>
+  <button onclick="nextGender()">Next</button>
+</div>
+
+<div id="step2" class="box">
+  <p>Select your gender</p>
+  <button onclick="setGender('boy')">👦 Boy</button>
+  <button onclick="setGender('girl')">👧 Girl</button>
+</div>
+
+<div id="step3" class="box">
+  <h2>Solve this 🧠</h2>
+  <p>105 × 4 = ?</p>
+  <input id="ans" placeholder="Answer">
+  <br>
+  <button onclick="check()">Unlock 🎉</button>
+</div>
+
+<div id="step4" class="box">
+  <h2 id="birthdayText"></h2>
+  <button onclick="finalWish()">Continue 🎂</button>
+</div>
+
+<div id="step5" class="box">
+  <h1 id="wishText"></h1>
+</div>
+
+<script>
+let name="", gender="";
+
+function nextGender(){
+  name = nameInput.value.trim();
+  if(!name) return alert("Name likho bro 😅");
+  step1.style.display="none";
+  step2.style.display="block";
+}
+
+function setGender(g){
+  gender = g;
+  step2.style.display="none";
+  step3.style.display="block";
+}
+
+function check(){
+  let a = Number(ans.value);
+  if(a !== 420) return alert("Wrong answer 😛");
+
+  let month = Math.floor(a/100); // 4
+  let day = a % 100;             // 20
+
+  const months=["","January","February","March","April","May","June","July",
+  "August","September","October","November","December"];
+
+  step3.style.display="none";
+  step4.style.display="block";
+  birthdayText.innerText =
+    `${name}, your birthday is ${day} ${months[month]} 🎉`;
+}
+
+function finalWish(){
+  step4.style.display="none";
+  step5.style.display="block";
+  makeConfetti();
+
+  wishText.innerText =
+    gender==="girl"
+    ? `Happy Birthday ${name} 💖✨ You are truly special 🎂`
+    : `Happy Birthday ${name} 🖤🔥 Stay strong & awesome 🎂`;
+}
+
+function makeConfetti(){
+  for(let i=0;i<80;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=2+Math.random()*3+"s";
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>
